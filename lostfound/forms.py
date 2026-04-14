@@ -18,4 +18,4 @@ class LoginForm(AuthenticationForm):
 class ItemForm(forms.ModelForm):
     class Meta:
         model = Item
-        fields = ['name', 'category', 'status', 'description', 'image']
+        fields = ['name', 'status', 'description', 'image']
