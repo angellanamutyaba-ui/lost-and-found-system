@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Item Details{% endblock %}
+
+{% block content %}
+<h2>{{ item.name }}</h2>
+<p><strong>Category:</strong> {{ item.category }}</p>
+<p><strong>Status:</strong> {{ item.status }}</p>
+<p><strong>Description:</strong> {{ item.description }}</p>
+<p><strong>Reported By:</strong> {{ item.reported_by.username }}</p>
+{% if item.image %}
+    <img src="{{ item.image.url }}" class="img-fluid" alt="{{ item.name }}">
+{% endif %}
+
+{% if item.status != 'Claimed' %}
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success mt-3">Claim Item</button>
+</form>
+{% else %}
+<p class="text-success mt-3">This item has been claimed.</p>
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

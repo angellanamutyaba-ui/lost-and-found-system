@@ -1,0 +1,21 @@
+{% extends 'lostfound/base.html' %}
+
+{% block content %}
+<h1>All Items</h1>
+
+{% for item in items %}
+    <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <p><strong>{{ item.category }}</strong></p>
+
+        {% if item.image %}
+            <img src="{{ item.image.url }}" width="200">
+        {% endif %}
+        <hr>
+    </div>
+{% empty %}
+    <p>No items yet.</p>
+{% endfor %}
+
+{% endblock %}
